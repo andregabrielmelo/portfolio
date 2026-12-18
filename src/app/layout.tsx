@@ -18,19 +18,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "André Melo",
-    description: "Portfolio of projects, skills and about me",
+    title: "André Melo — Desenvolvedor Full-Stack",
+    description:
+        "Desenvolvedor Full-Stack em Itajaí, SC: PHP, TypeScript, Angular e .NET. Experiência, projetos e bibliotecas open source.",
     icons: {
         icon: { url: "/favicon.svg", type: "image/svg+xml" }, // Default favicon
         apple: [
-            { url: "/favicons/apple-icon.png", type: "image/png" },
+            { url: "/apple-icon.png", type: "image/png" },
             {
-                url: "/favicons/apple-icon-192x192.png",
+                url: "/apple-icon-192x192.png",
                 sizes: "192x192",
                 type: "image/png",
             },
             {
-                url: "/favicons/apple-icon-512x512.png",
+                url: "/apple-icon-512x512.png",
                 sizes: "512x512",
                 type: "image/png",
             },
@@ -45,7 +46,7 @@ export default function RootLayout({
 }>) {
     return (
         <html
-            lang="en"
+            lang="pt-BR"
             className="dark overscroll-contain scroll-smooth"
             suppressHydrationWarning
         >

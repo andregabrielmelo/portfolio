@@ -15,11 +15,11 @@ export default function Home() {
 
     return (
         <>
-            <section className="flex flex-col justify-center gap-4 py-8">
+            <section className="flex flex-col justify-center gap-4 py-8" id="about">
                 <div className="flex justify-between pb-4">
                     <h1 className="font-extrabold text-4xl">André Melo</h1>
                     <Link
-                        href="files/2025-11-16 André Melo curriculo.pdf"
+                        href="/curriculo.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className={buttonVariants({
