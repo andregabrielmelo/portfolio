@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-
 import { ThemeProvider } from "@/app/components/theme-provider";
 
 import Header from "./components/Header";
@@ -64,8 +61,6 @@ export default function RootLayout({
                     <Header className="flex justify-between items-center p-8 sticky top-0 transition-all backdrop-blur-xs bg-gradient-to-b from-(--color-background) via-(--color-background) via-35% to-(--color-background)/5" />
                     <main className="md:px-32 px-8">
                         {children}
-                        <Analytics />
-                        <SpeedInsights />
                     </main>
                     <Footer className="flex py-4 items-center md:px-32 px-8 mx-auto" />
                 </ThemeProvider>
