@@ -1,12 +1,13 @@
 # The portfolio, behind the host's nginx (deploy/nginx/andremelo.me.conf).
+# The image is built and pushed by .github/workflows/docker-image.yml on every push to main,
+# so the server needs only this file: no clone, no build.
 # Bound to 127.0.0.1 only: Docker's published ports bypass ufw.
 #
-# Start or update:  git pull && docker compose up -d --build
+# Start or update:  docker compose pull && docker compose up -d
 
 services:
   web:
-    build: .
-    image: portfolio
+    image: ghcr.io/andregabrielmelo/portfolio:latest
     ports:
       - "127.0.0.1:18090:3000"
     restart: unless-stopped
