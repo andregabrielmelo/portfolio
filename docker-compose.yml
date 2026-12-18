@@ -1,16 +1,12 @@
-services:
-  db:
-    image: postgres:17
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes:
-      - ./setup.sql:/docker-entrypoint-initdb.d/setup.sql
-      - db-data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-    restart: unless-stopped
+# The portfolio, behind the host's nginx (deploy/nginx/andremelo.me.conf).
+# Bound to 127.0.0.1 only: Docker's published ports bypass ufw.
+#
+# Start or update:  git pull && docker compose up -d --build
 
-volumes:
-  db-data:
+services:
+  web:
+    build: .
+    image: portfolio
+    ports:
+      - "127.0.0.1:18090:3000"
+    restart: unless-stopped
