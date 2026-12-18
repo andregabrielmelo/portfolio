@@ -1,0 +1,79 @@
+import type { Localized } from "@/i18n/config";
+
+export type Role = {
+    title: Localized;
+    /** "YYYY-MM" */
+    start: string;
+    /** "YYYY-MM"; left out while it's the current role. */
+    end?: string;
+    stack: string[];
+    highlights: Localized[];
+};
+
+/** One company, with the roles held there, newest first. */
+export type Experience = {
+    company: string;
+    location: string;
+    roles: Role[];
+};
+
+export type ProjectLinkKind = "live" | "repo" | "docs" | "api" | "adrs" | "package" | "full";
+
+/** `label` replaces the kind's label, e.g. to tell two repositories apart. */
+export type ProjectLink = { kind: ProjectLinkKind; href: string; label?: string };
+
+/** A NuGet package shown inside a project, with its download count fetched from NuGet. */
+export type Package = {
+    id: string;
+    description: Localized;
+    repo: string;
+};
+
+export type Project = {
+    slug: string;
+    name: Localized;
+    summary: Localized;
+    stack: string[];
+    links: ProjectLink[];
+    /** The "how it's built" panel of a featured project. */
+    details?: {
+        problem: Localized;
+        architecture: Localized;
+        decisions: Localized[];
+    };
+    packages?: Package[];
+};
+
+/** A smaller project, listed in one line. */
+export type OtherProject = {
+    name: string;
+    description: Localized;
+    stack: string[];
+    href: string;
+};
+
+export type SkillGroup = "language" | "backend" | "frontend" | "database" | "testing" | "tool";
+
+export type Skill = {
+    name: string;
+    group: SkillGroup;
+    /** Path under public/; without one, the skill shows its initials. */
+    logo?: string;
+    /** Background tint behind the logo. */
+    tint?: string;
+    /** Inverts the logo in the dark theme, for black logos. */
+    darkInvert?: boolean;
+};
+
+export type HobbyCategory = "game" | "book" | "novel" | "manga" | "manhwa";
+
+export type Hobby = {
+    category: HobbyCategory;
+    /** The original title; not translated. */
+    title: string;
+    note?: Localized;
+    /** Path under public/, e.g. "/hobbies/factorio.jpg". */
+    cover?: string;
+    link?: string;
+    status?: "current" | "favorite";
+};
