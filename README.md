@@ -18,6 +18,14 @@ Below is a list of sites that served as inspiration for my portfolio website:
 - [Sébastien Bartoli](https://dazzle.io/articles/)
 - [Caio Rosa](https://caiorosadev.com/)
 
+## Content and languages
+
+The site is one page, in Portuguese at `/` and in English at `/en`. [`src/proxy.ts`](src/proxy.ts) maps those URLs onto `app/[lang]`.
+
+- What the page says lives in [`src/content/`](src/content): experience, projects, skills, education, hobbies and the contact details. Texts that change with the language are `{ pt, en }` objects.
+- Interface text (headings, buttons, labels) lives in [`src/i18n/dictionaries/`](src/i18n/dictionaries). `en.ts` has the type of `pt.ts`, so the build fails if a key is missing.
+- NuGet download counts are fetched on the server and refreshed once a day ([`src/lib/nuget.ts`](src/lib/nuget.ts)).
+
 ## Running locally
 
 ```bash
