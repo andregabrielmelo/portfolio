@@ -25,8 +25,6 @@ export const skills: Skill[] = [
         logo: "/logos/python.svg",
         tint: "linear-gradient(135deg, #3776ab26, #ffd43b26)",
     },
-    { name: "Java", group: "language", logo: "/logos/java.svg", tint: "#f8981d26", darkInvert: true },
-    { name: "C", group: "language", logo: "/logos/c.svg", tint: "#a8b9cc26" },
     { name: "HTML", group: "language", logo: "/logos/html.svg", tint: "#e34f2626" },
     { name: "CSS", group: "language", logo: "/logos/css.svg", tint: "#1572b626" },
 
@@ -39,8 +37,6 @@ export const skills: Skill[] = [
     { name: "Yii2", group: "backend", logo: "/logos/yii.svg", tint: "#40b3d826" },
     { name: "Laravel", group: "backend", logo: "/logos/laravel.svg", tint: "#ff2d2026" },
     { name: "NestJS", group: "backend", logo: "/logos/nestjs.svg", tint: "#f5005726" },
-    { name: "Express", group: "backend", logo: "/logos/express.svg", tint: "#a7a7a726", darkInvert: true },
-    { name: "Prisma", group: "backend", logo: "/logos/prisma.svg", tint: "#a7a7a726", darkInvert: true },
     { name: "OpenAI API", group: "backend", logo: "/logos/openai.svg", tint: "#a7a7a726", darkInvert: true },
 
     // Front end
@@ -55,8 +51,6 @@ export const skills: Skill[] = [
     { name: "MariaDB", group: "database", logo: "/logos/mariadb.svg", tint: "#c0765a26" },
     { name: "MySQL", group: "database", logo: "/logos/mysql.svg", tint: "#00758f26" },
     { name: "Redis", group: "database", logo: "/logos/redis.svg", tint: "#dc382d26" },
-    { name: "MongoDB", group: "database", logo: "/logos/mongodb.svg", tint: "#4e9d4b26" },
-    { name: "SQLite", group: "database", logo: "/logos/sqlite.svg", tint: "#003b5726" },
 
     // Architecture: ideas rather than tools, so they're shown without a logo.
     { name: "Clean Architecture", group: "architecture" },
