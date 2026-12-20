@@ -52,7 +52,7 @@ export type OtherProject = {
     href: string;
 };
 
-export type SkillGroup = "language" | "backend" | "frontend" | "database" | "testing" | "tool";
+export type SkillGroup = "language" | "backend" | "frontend" | "database" | "architecture" | "testing" | "tool";
 
 export type Skill = {
     name: string;

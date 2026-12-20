@@ -28,6 +28,10 @@ export default function SkillsSection({ dict }: { dict: Dictionary }) {
 }
 
 function SkillItem({ skill }: { skill: Skill }) {
+    if (skill.group === "architecture") {
+        return <li className="rounded-lg border px-3 py-1.5 text-sm leading-7">{skill.name}</li>;
+    }
+
     return (
         <li className="flex items-center gap-2 rounded-lg border py-1.5 pl-1.5 pr-3 text-sm">
             <span

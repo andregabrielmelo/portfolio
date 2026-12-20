@@ -7,8 +7,8 @@ export const profile = {
     github: "https://github.com/andregabrielmelo",
     linkedin: "https://www.linkedin.com/in/andre-de-melo/",
     source: "https://github.com/andregabrielmelo/portfolio",
-    /** The resume in each locale. There's no English PDF yet: both point at the Portuguese one. */
-    resume: { pt: "/curriculo.pdf", en: "/curriculo.pdf" } satisfies Record<Locale, string>,
+    /** The resume in each locale, from github.com/andregabrielmelo/resume (resume-pt.pdf and resume-en.pdf). */
+    resume: { pt: "/curriculo.pdf", en: "/resume.pdf" } satisfies Record<Locale, string>,
 };
 
 /**
