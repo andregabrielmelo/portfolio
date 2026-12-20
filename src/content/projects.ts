@@ -40,8 +40,8 @@ export const featuredProjects: Project[] = [
                     en: "The API contract committed to the repository, and a public reference with Scalar.",
                 },
                 {
-                    pt: "Seis suítes de testes: unidade, integração, funcionais, arquitetura, gateway e Aspire.",
-                    en: "Six test suites: unit, integration, functional, architecture, gateway and Aspire.",
+                    pt: "Cinco suítes de testes: unidade, integração, funcionais, arquitetura e Aspire.",
+                    en: "Five test suites: unit, integration, functional, architecture and Aspire.",
                 },
                 {
                     pt: "48 decisões de arquitetura registradas em ADRs.",

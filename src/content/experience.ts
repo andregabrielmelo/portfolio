@@ -6,7 +6,7 @@ export const experience: Experience[] = [
         location: "Itajaí, SC",
         roles: [
             {
-                title: { pt: "Desenvolvedor", en: "Developer" },
+                title: { pt: "Desenvolvedor", en: "Software Developer" },
                 start: "2026-01",
                 stack: ["Angular", "TypeScript", "PHP", "Yii2", "MariaDB"],
                 highlights: [
@@ -19,8 +19,8 @@ export const experience: Experience[] = [
                         en: "Added integration and end-to-end tests for the API endpoints, reducing regressions in production.",
                     },
                     {
-                        pt: "Desenvolvi funcionalidades e corrigi bugs no back-end (PHP) e no front-end (Angular) dos módulos Comercial, Financeiro e Comércio Exterior.",
-                        en: "Built features and fixed bugs in the PHP back end and the Angular front end of the Sales, Finance and Foreign Trade modules.",
+                        pt: "Desenvolvi funcionalidades e corrigi bugs no back-end (PHP) e no front-end (Angular) dos módulos Comercial, Financeiro e Comércio Exterior de um ERP.",
+                        en: "Built features and fixed bugs in the PHP back end and the Angular front end of an ERP's Sales, Finance and Foreign Trade modules.",
                     },
                 ],
             },
@@ -31,10 +31,10 @@ export const experience: Experience[] = [
         location: "Itajaí, SC",
         roles: [
             {
-                title: { pt: "Estágio em Desenvolvimento", en: "Software Developer Intern" },
+                title: { pt: "Estagiário de Desenvolvimento", en: "Developer Intern" },
                 start: "2025-01",
                 end: "2025-12",
-                stack: ["C#", "SQL Server", "MailKit", "OpenAI API"],
+                stack: ["C#", ".NET", "SQL Server", "MailKit", "OpenAI API"],
                 highlights: [
                     {
                         pt: "Desenvolvi um workflow com IA (GPT-4o-mini) que automatiza cotações recebidas por e-mail, usando C#, MailKit e SQL Server, com processamento paralelo por cliente.",
@@ -51,7 +51,7 @@ export const experience: Experience[] = [
                 ],
             },
             {
-                title: { pt: "Estágio em Suporte", en: "Support Intern" },
+                title: { pt: "Estagiário de Suporte", en: "Support Intern" },
                 start: "2024-02",
                 end: "2024-12",
                 stack: [],

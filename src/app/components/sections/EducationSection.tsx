@@ -34,10 +34,13 @@ export default function EducationSection({ locale, dict }: { locale: Locale; dic
                                     className="inline-flex items-start gap-1 underline-offset-4 hover:underline"
                                     lang="en"
                                 >
-                                    Harvard {course.name}
+                                    {course.name}
                                     <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                                 </a>
-                                <span className="text-muted-foreground"> · {course.year}</span>
+                                <span className="text-muted-foreground">
+                                    {" "}
+                                    · {course.issuer} · {course.year}
+                                </span>
                             </li>
                         ))}
                     </ul>

@@ -39,7 +39,7 @@ export default function LanguageSuggestion({ target, strings }: { target: Locale
     return (
         <div
             role="region"
-            aria-label={strings.switchTo}
+            aria-label={strings.suggestionAction}
             lang={htmlLang[target]}
             className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-lg border bg-background p-4 text-sm shadow-lg"
         >
