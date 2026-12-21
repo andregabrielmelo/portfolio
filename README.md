@@ -35,28 +35,59 @@ npm run dev
 
 ## Deploy
 
-On every push to `main`, [a workflow](.github/workflows/docker-image.yml) builds the Docker image and pushes it to `ghcr.io/andregabrielmelo/portfolio`. The server doesn't clone the repository: it needs only [`docker-compose.yml`](docker-compose.yml), which runs that image on `127.0.0.1:18090`, and the nginx site file [`deploy/nginx/andremelo.me.conf`](deploy/nginx/andremelo.me.conf), which serves it over HTTPS with a certbot certificate.
+Every merge into `main` is published and deployed by [`publish.yml`](.github/workflows/publish.yml), the same way cartly is:
 
-First time on the server, once DNS for `andremelo.me` and `www.andremelo.me` points at it:
+1. **Publish** builds the Docker image and pushes it to `ghcr.io/andregabrielmelo/portfolio`, tagged with the commit's SHA and `latest`.
+2. **Deploy** connects to the server over SSH and runs [`deploy/server/deploy.sh`](deploy/server/deploy.sh) with that SHA, which pulls the image and restarts the container. It skips until the repository variable `DEPLOY_HOST` is set.
+
+[`ci.yml`](.github/workflows/ci.yml) lints and builds every PR before it can merge, so Publish doesn't run them again.
+
+The server doesn't clone the repository: `/opt/portfolio` holds only [`docker-compose.yml`](docker-compose.yml), which runs the image on `127.0.0.1:18090`, `deploy.sh`, and a `.env` with `PORTFOLIO_TAG`, the commit running. The nginx site file [`deploy/nginx/andremelo.me.conf`](deploy/nginx/andremelo.me.conf) serves it over HTTPS with a certbot certificate.
+
+First time on the server, once DNS for `andremelo.me` and `www.andremelo.me` points at it (as the `deploy` user, which can run Docker):
 
 ```bash
-sudo mkdir -p /opt/portfolio && sudo chown $USER: /opt/portfolio && cd /opt/portfolio
+sudo mkdir -p /opt/portfolio && sudo chown deploy: /opt/portfolio && cd /opt/portfolio
 curl -fsSLO https://raw.githubusercontent.com/andregabrielmelo/portfolio/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/andregabrielmelo/portfolio/main/deploy/server/deploy.sh
 curl -fsSLO https://raw.githubusercontent.com/andregabrielmelo/portfolio/main/deploy/nginx/andremelo.me.conf
-docker compose pull && docker compose up -d
+chmod 755 deploy.sh
+./deploy.sh <the SHA of main's latest Publish run>
 sudo certbot certonly --nginx -d andremelo.me -d www.andremelo.me
 sudo cp andremelo.me.conf /etc/nginx/sites-available/portfolio
 sudo ln -s /etc/nginx/sites-available/portfolio /etc/nginx/sites-enabled/portfolio
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-To update, once the workflow for your push to `main` has finished:
+To roll back, run `/opt/portfolio/deploy.sh <an older commit SHA>`; each release's SHA is in its Publish run.
 
-```bash
-cd /opt/portfolio && docker compose pull && docker compose up -d
-```
+If `docker-compose.yml` changes, the Deploy job prints the difference and fails, leaving the running release alone: copy the new file to `/opt/portfolio`, then run `./deploy.sh <sha>` there.
 
-To roll back, put a previous commit's SHA in place of `latest` in `docker-compose.yml` and run `docker compose up -d`.
+### Automatic deploys
+
+The Deploy job's key is good for nothing but deploying: `authorized_keys` gives it `deploy.sh` as its forced command, with `restrict` (no shell, no forwarding, no terminal), and the script accepts only a commit SHA. To set it up, once the site runs:
+
+1. **A key for CI.** On your machine, make a key without a passphrase, used for nothing else:
+
+   ```bash
+   ssh-keygen -t ed25519 -N '' -C portfolio-deploy -f portfolio-deploy
+   ```
+
+   On the server, add its public half to the `deploy` user's `~/.ssh/authorized_keys` as one line, with the forced command in front:
+
+   ```text
+   restrict,command="/opt/portfolio/deploy.sh" ssh-ed25519 AAAA… portfolio-deploy
+   ```
+
+2. **The host key**, so the job trusts only your server. On the server:
+
+   ```bash
+   echo "andremelo.me $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
+   ```
+
+3. **GitHub.** In the repository's Settings → Environments, create `production` and add two secrets: `DEPLOY_SSH_KEY`, the private key file `portfolio-deploy`, and `DEPLOY_KNOWN_HOSTS`, the line from step 2. Then, under Settings → Secrets and variables → Actions → Variables, add the repository variable `DEPLOY_HOST`, `andremelo.me`. Delete `portfolio-deploy` from your machine.
+
+Check it by running the workflow on `main` (Actions → Publish → Run workflow): the Deploy job's log ends with `docker compose ps` and `Deployed <sha>`. To stop automatic deploys, delete `DEPLOY_HOST`; to revoke the key, delete its line from `authorized_keys`.
 
 To try the image locally:
 
