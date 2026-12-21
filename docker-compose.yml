@@ -1,13 +1,14 @@
 # The portfolio, behind the host's nginx (deploy/nginx/andremelo.me.conf).
-# The image is built and pushed by .github/workflows/docker-image.yml on every push to main,
-# so the server needs only this file: no clone, no build.
+# The image is built and pushed by .github/workflows/publish.yml on every push to main, tagged with
+# the commit, so the server needs only this file and deploy/server/deploy.sh: no clone, no build.
+# PORTFOLIO_TAG, in the .env next to this file, names the release running; deploy.sh sets it.
 # Bound to 127.0.0.1 only: Docker's published ports bypass ufw.
 #
-# Start or update:  docker compose pull && docker compose up -d
+# Deploy or roll back:  ./deploy.sh <commit SHA>
 
 services:
   web:
-    image: ghcr.io/andregabrielmelo/portfolio:latest
+    image: ghcr.io/andregabrielmelo/portfolio:${PORTFOLIO_TAG:-latest}
     ports:
       - "127.0.0.1:18090:3000"
     restart: unless-stopped

@@ -1,0 +1,119 @@
+name: Publish
+
+# Publishes and deploys every merge into main, the way cartly does. The Publish job builds the
+# Docker image and pushes it to ghcr.io/andregabrielmelo/portfolio, tagged with the commit and
+# latest. Then, once the server is set up for it (the DEPLOY_HOST variable), the Deploy job runs
+# deploy/server/deploy.sh on the server over SSH (README, Automatic deploys). It doesn't lint or
+# build again first: ci.yml does that on every PR before it merges.
+on:
+  push:
+    branches:
+      - main # a merged PR
+  workflow_dispatch: # publish main again, e.g. after a registry or SSH failure
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false # every merge is published
+
+jobs:
+  publish:
+    name: Publish
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+      packages: write # push the image to ghcr.io
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Log in to GitHub's container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and push the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/${{ github.repository }}:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Sent to the server by the Deploy job, which refuses a release whose Compose file differs
+      # from the server's.
+      - name: Upload the Compose file
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-${{ github.sha }}
+          path: docker-compose.yml
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Summarize the release
+        run: |
+          {
+            echo "## Published ${GITHUB_SHA::7}"
+            echo
+            echo "\`ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA\`"
+            echo
+            echo "The Deploy job deploys it when the \`DEPLOY_HOST\` variable is set. By hand, on the server: \`/opt/portfolio/deploy.sh $GITHUB_SHA\`."
+            echo "If \`docker-compose.yml\` changed, copy it to the server first: the Deploy job refuses a release whose Compose file differs from the server's."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Deploys the release on the server over SSH, with a key whose only command is deploy.sh (its
+  # forced command in authorized_keys), so a leaked key can only deploy a published commit. It
+  # skips until the DEPLOY_HOST repository variable is set. Its secrets live in the production
+  # environment, out of reach of the Publish job, which runs the build's npm packages; add
+  # required reviewers there to approve each deploy.
+  deploy:
+    name: Deploy
+    needs: publish
+    if: vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions: {} # the artifact comes from this run, which needs no token
+
+    steps:
+      - name: Download the Compose file
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-${{ github.sha }}
+          path: ${{ runner.temp }}/deployment
+
+      # The Compose file goes on standard input: deploy.sh refuses the release if it differs from
+      # the server's. The host key is pinned (DEPLOY_KNOWN_HOSTS), never scanned at deploy time.
+      - name: Deploy over SSH
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          : "${DEPLOY_SSH_KEY:?Set the DEPLOY_SSH_KEY secret in the production environment}"
+          : "${DEPLOY_KNOWN_HOSTS:?Set the DEPLOY_KNOWN_HOSTS secret in the production environment}"
+          ssh_dir="$RUNNER_TEMP/ssh"
+          install -m 0700 -d "$ssh_dir"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          chmod 0600 "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            "deploy@$DEPLOY_HOST" "$GITHUB_SHA" < "$RUNNER_TEMP/deployment/docker-compose.yml"
