@@ -19,7 +19,7 @@ export default function NavLinks({
     openLabel: string;
     closeLabel: string;
 }) {
-    const [active, setActive] = useState<string | null>(null);
+    const [inView, setInView] = useState<ReadonlySet<Element>>(new Set());
     const [open, setOpen] = useState(false);
 
     useEffect(() => {
@@ -27,18 +27,38 @@ export default function NavLinks({
             .map((item) => document.getElementById(item.id))
             .filter((section): section is HTMLElement => section !== null);
 
-        // A section counts as in view while it crosses a band just below the header.
-        const observer = new IntersectionObserver(
-            (entries) => {
+        const track: IntersectionObserverCallback = (entries, observer) =>
+            setInView((previous) => {
+                const next = new Set(previous);
                 for (const entry of entries) {
-                    if (entry.isIntersecting) setActive(entry.target.id);
+                    // Browsers disagree on whether isIntersecting accounts for the threshold, so compare it too.
+                    const visible = entry.isIntersecting && entry.intersectionRatio >= observer.thresholds[0];
+                    if (visible) next.add(entry.target);
+                    else next.delete(entry.target);
                 }
-            },
-            { rootMargin: "-30% 0px -60% 0px" },
-        );
-        sections.forEach((section) => observer.observe(section));
-        return () => observer.disconnect();
+                return next;
+            });
+
+        // A section counts as in view while it crosses a band just below the header.
+        const sectionObserver = new IntersectionObserver(track, { rootMargin: "-30% 0px -60% 0px" });
+        sections.forEach((section) => sectionObserver.observe(section));
+
+        // The page ends before the last section reaches that band, so the footer stands in for it.
+        // Half of it is enough: content that grows while loading can leave a #contact link just short of the end.
+        const footerObserver = new IntersectionObserver(track, { threshold: 0.5 });
+        const footer = document.querySelector("body > footer");
+        if (footer) footerObserver.observe(footer);
+
+        return () => {
+            sectionObserver.disconnect();
+            footerObserver.disconnect();
+            setInView(new Set());
+        };
     }, [items]);
+
+    const inViewIds = new Set([...inView].map((element) => element.id));
+    const atPageEnd = [...inView].some((element) => element.tagName === "FOOTER");
+    const active = atPageEnd ? items.at(-1)?.id : items.findLast((item) => inViewIds.has(item.id))?.id;
 
     const links = (className: string, onClick?: () => void) =>
         items.map((item) => (
@@ -50,7 +70,7 @@ export default function NavLinks({
                     className={cn(
                         className,
                         "transition-colors hover:text-foreground",
-                        active === item.id ? "text-foreground" : "text-muted-foreground",
+                        active === item.id ? "text-foreground underline underline-offset-4" : "text-muted-foreground",
                     )}
                 >
                     {item.label}
