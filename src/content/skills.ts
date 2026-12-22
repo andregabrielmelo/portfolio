@@ -72,6 +72,7 @@ export const skills: Skill[] = [
     { name: ".NET Aspire", group: "tool", logo: "/logos/dotnet.svg", tint: "#512bd426" },
     { name: "GitHub Actions", group: "tool", logo: "/logos/githubactions.svg", tint: "#2088ff26" },
     { name: "CodeQL", group: "tool" },
+    { name: "Grafana", group: "tool" },
     { name: "nginx", group: "tool", logo: "/logos/nginx.svg", tint: "#00963926" },
     { name: "Linux", group: "tool", logo: "/logos/linux.svg", tint: "#fcc62426", darkInvert: true },
     { name: "Git", group: "tool", logo: "/logos/git.svg", tint: "#f0503226" },
