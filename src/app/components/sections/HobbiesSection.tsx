@@ -1,4 +1,4 @@
-import { BookImage, BookOpen, Gamepad2, ScrollText, Sparkles, type LucideIcon } from "lucide-react";
+import { BookImage, BookOpen, Gamepad2, Music, ScrollText, Sparkles, Tv, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 
 import Section from "@/app/components/Section";
@@ -9,35 +9,53 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 const categoryIcon: Record<HobbyCategory, LucideIcon> = {
     game: Gamepad2,
+    anime: Tv,
+    manga: BookImage,
     book: BookOpen,
     novel: ScrollText,
-    manga: BookImage,
-    manhwa: BookImage,
+    music: Music,
 };
 
 export default function HobbiesSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     const categories = hobbyCategories
         .map((category) => ({ category, items: hobbies.filter((hobby) => hobby.category === category) }))
         .filter(({ items }) => items.length > 0);
-    const listsReading = hobbies.some((hobby) => hobby.category !== "game");
 
     return (
         <Section id="hobbies" title={dict.hobbies.title}>
             <p className="max-w-2xl leading-relaxed">{dict.hobbies.intro}</p>
-            {!listsReading && <p className="mt-2 max-w-2xl text-muted-foreground">{dict.hobbies.reading}</p>}
 
             <div className="mt-8 flex flex-col gap-8">
                 {categories.map(({ category, items }) => {
                     const Icon = categoryIcon[category];
+                    const cards = items.filter((hobby) => hobby.note);
+                    const tags = items.filter((hobby) => !hobby.note);
                     return (
                         <div key={category}>
                             <h3 className="mb-3 flex items-center gap-2 font-semibold">
                                 <Icon className="size-4 text-muted-foreground" aria-hidden />
                                 {dict.hobbies.categories[category]}
                             </h3>
-                            <ul className="grid gap-3 sm:grid-cols-2">
-                                {items.map((hobby) => (
-                                    <HobbyItem key={hobby.title} hobby={hobby} locale={locale} dict={dict} />
+                            {cards.length > 0 && (
+                                <ul className="mb-3 grid gap-3 sm:grid-cols-2">
+                                    {cards.map((hobby) => (
+                                        <HobbyItem
+                                            key={hobbyTitle(hobby, locale)}
+                                            hobby={hobby}
+                                            locale={locale}
+                                            dict={dict}
+                                        />
+                                    ))}
+                                </ul>
+                            )}
+                            <ul className="flex flex-wrap gap-2">
+                                {tags.map((hobby) => (
+                                    <li
+                                        key={hobbyTitle(hobby, locale)}
+                                        className="rounded-md bg-secondary px-2.5 py-1 text-sm text-secondary-foreground"
+                                    >
+                                        {hobbyTitle(hobby, locale)}
+                                    </li>
                                 ))}
                             </ul>
                         </div>
@@ -48,13 +66,17 @@ export default function HobbiesSection({ locale, dict }: { locale: Locale; dict:
     );
 }
 
+function hobbyTitle(hobby: Hobby, locale: Locale) {
+    return typeof hobby.title === "string" ? hobby.title : hobby.title[locale];
+}
+
 function HobbyItem({ hobby, locale, dict }: { hobby: Hobby; locale: Locale; dict: Dictionary }) {
     const title = hobby.link ? (
         <a href={hobby.link} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
-            {hobby.title}
+            {hobbyTitle(hobby, locale)}
         </a>
     ) : (
-        hobby.title
+        hobbyTitle(hobby, locale)
     );
 
     return (

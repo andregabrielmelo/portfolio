@@ -86,14 +86,14 @@ export const en: Dictionary = {
     },
     hobbies: {
         title: "Hobbies",
-        intro: "When I'm not coding, I'm probably playing a strategy game or reading.",
-        reading: "I also read a lot: books, novels, manga and manhwa.",
+        intro: "When I'm not coding, I'm probably gaming, watching anime, reading or listening to rock.",
         categories: {
             game: "Games",
+            anime: "Anime",
+            manga: "Manga and manhwa",
             book: "Books",
             novel: "Novels",
-            manga: "Manga",
-            manhwa: "Manhwa",
+            music: "Music",
         },
         status: {
             current: "now",
