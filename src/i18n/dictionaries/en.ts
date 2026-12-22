@@ -99,6 +99,8 @@ export const en: Dictionary = {
             current: "now",
             favorite: "favorite",
         },
+        showMore: "Show {count} more",
+        showLess: "Show less",
     },
     contact: {
         title: "Contact",

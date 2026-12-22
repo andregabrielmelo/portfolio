@@ -1,4 +1,4 @@
-import { BookImage, BookOpen, Gamepad2, Music, ScrollText, Sparkles, Tv, type LucideIcon } from "lucide-react";
+import { BookImage, BookOpen, ChevronDown, Gamepad2, Music, ScrollText, Sparkles, Tv, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 
 import Section from "@/app/components/Section";
@@ -16,6 +16,9 @@ const categoryIcon: Record<HobbyCategory, LucideIcon> = {
     music: Music,
 };
 
+/** How many of a category show, cards included, before it is expanded. */
+const maxVisible = 10;
+
 export default function HobbiesSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     const categories = hobbyCategories
         .map((category) => ({ category, items: hobbies.filter((hobby) => hobby.category === category) }))
@@ -30,6 +33,13 @@ export default function HobbiesSection({ locale, dict }: { locale: Locale; dict:
                     const Icon = categoryIcon[category];
                     const cards = items.filter((hobby) => hobby.note);
                     const tags = items.filter((hobby) => !hobby.note);
+                    const sortedTags = [
+                        ...tags.filter((hobby) => hobby.status === "favorite"),
+                        ...tags.filter((hobby) => hobby.status !== "favorite"),
+                    ];
+                    const visibleCount = Math.max(maxVisible - cards.length, 0);
+                    const visibleTags = sortedTags.slice(0, visibleCount);
+                    const hiddenTags = sortedTags.slice(visibleCount);
                     return (
                         <div key={category}>
                             <h3 className="mb-3 flex items-center gap-2 font-semibold">
@@ -48,16 +58,24 @@ export default function HobbiesSection({ locale, dict }: { locale: Locale; dict:
                                     ))}
                                 </ul>
                             )}
-                            <ul className="flex flex-wrap gap-2">
-                                {tags.map((hobby) => (
-                                    <li
-                                        key={hobbyTitle(hobby, locale)}
-                                        className="rounded-md bg-secondary px-2.5 py-1 text-sm text-secondary-foreground"
-                                    >
-                                        {hobbyTitle(hobby, locale)}
-                                    </li>
-                                ))}
-                            </ul>
+                            <HobbyTags hobbies={visibleTags} locale={locale} dict={dict} />
+                            {hiddenTags.length > 0 && (
+                                <details className="group mt-3">
+                                    <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm font-medium transition-colors hover:bg-secondary [&::-webkit-details-marker]:hidden">
+                                        <span className="group-open:hidden">
+                                            {dict.hobbies.showMore.replace("{count}", String(hiddenTags.length))}
+                                        </span>
+                                        <span className="hidden group-open:inline">{dict.hobbies.showLess}</span>
+                                        <ChevronDown
+                                            className="size-4 transition-transform group-open:rotate-180"
+                                            aria-hidden
+                                        />
+                                    </summary>
+                                    <div className="mt-3">
+                                        <HobbyTags hobbies={hiddenTags} locale={locale} dict={dict} />
+                                    </div>
+                                </details>
+                            )}
                         </div>
                     );
                 })}
@@ -68,6 +86,25 @@ export default function HobbiesSection({ locale, dict }: { locale: Locale; dict:
 
 function hobbyTitle(hobby: Hobby, locale: Locale) {
     return typeof hobby.title === "string" ? hobby.title : hobby.title[locale];
+}
+
+function HobbyTags({ hobbies, locale, dict }: { hobbies: Hobby[]; locale: Locale; dict: Dictionary }) {
+    if (hobbies.length === 0) return null;
+
+    return (
+        <ul className="flex flex-wrap gap-2">
+            {hobbies.map((hobby) => (
+                <li
+                    key={hobbyTitle(hobby, locale)}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-2.5 py-1 text-sm text-secondary-foreground"
+                >
+                    {hobby.status === "favorite" && <Sparkles className="size-3 shrink-0" aria-hidden />}
+                    {hobbyTitle(hobby, locale)}
+                    {hobby.status && <span className="sr-only"> ({dict.hobbies.status[hobby.status]})</span>}
+                </li>
+            ))}
+        </ul>
+    );
 }
 
 function HobbyItem({ hobby, locale, dict }: { hobby: Hobby; locale: Locale; dict: Dictionary }) {
