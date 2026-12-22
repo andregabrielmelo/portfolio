@@ -7,10 +7,10 @@ export const featuredProjects: Project[] = [
         slug: "cartly",
         name: { pt: "Cartly", en: "Cartly" },
         summary: {
-            pt: "Listas de compras para o supermercado: itens com quantidade, unidade e preço, o total da lista e do que já está no carrinho, e convites por e-mail ou link para editar a mesma lista em conjunto. No ar, com a referência da API pública.",
-            en: "Shopping lists for the supermarket: items with a quantity, unit and price, the list's total and what's already in the cart, and invitations by email or link to edit the same list together. Live, with a public API reference.",
+            pt: "Listas de compras para o supermercado: itens com quantidade, unidade e preço, o total da lista e do que já está no carrinho, e convites por e-mail ou link para editar a mesma lista em conjunto. No ar: teste como convidado, sem cadastro.",
+            en: "Shopping lists for the supermarket: items with a quantity, unit and price, the list's total and what's already in the cart, and invitations by email or link to edit the same list together. Live: try it as a guest, no sign-up.",
         },
-        stack: [".NET", "FastEndpoints", "EF Core", "PostgreSQL", "Angular", "Tailwind CSS", ".NET Aspire", "Docker"],
+        stack: [".NET", "FastEndpoints", "EF Core", "PostgreSQL", "Redis", "Angular", "Tailwind CSS", ".NET Aspire", "Docker"],
         links: [
             { kind: "live", href: "https://cartly.andremelo.me" },
             { kind: "api", href: "https://cartly.andremelo.me/api/scalar/v1" },
@@ -23,8 +23,8 @@ export const featuredProjects: Project[] = [
                 en: "Shop for the household from a single list that everyone edits, knowing what it will cost before reaching the checkout.",
             },
             architecture: {
-                pt: "Clean Architecture em quatro camadas (Core, UseCases, Infrastructure, Web), endpoints no padrão REPR com FastEndpoints e CQRS com Mediator. O .NET Aspire orquestra tudo no desenvolvimento e gera o Docker Compose de produção, que roda atrás de nginx; as migrações rodam num worker antes da API subir.",
-                en: "Clean Architecture in four layers (Core, UseCases, Infrastructure, Web), REPR endpoints with FastEndpoints and CQRS with Mediator. .NET Aspire runs everything in development and generates the production Docker Compose file, which runs behind nginx; migrations run in a worker before the API starts.",
+                pt: "Clean Architecture em quatro camadas (Core, UseCases, Infrastructure, Web), endpoints no padrão REPR com FastEndpoints e CQRS com Mediator. O .NET Aspire orquestra tudo no desenvolvimento e gera o Docker Compose de produção, que roda atrás de nginx. As migrações também ficam no AppHost, com AddEFMigrations(): em produção, um bundle do EF Core roda num contêiner e a API só sobe quando ele termina.",
+                en: "Clean Architecture in four layers (Core, UseCases, Infrastructure, Web), REPR endpoints with FastEndpoints and CQRS with Mediator. .NET Aspire runs everything in development and generates the production Docker Compose file, which runs behind nginx. Migrations are declared in the AppHost too, with AddEFMigrations(): in production an EF Core bundle runs in a container, and the API starts only once it finishes.",
             },
             decisions: [
                 {
@@ -44,8 +44,8 @@ export const featuredProjects: Project[] = [
                     en: "Six test suites, from unit to browser end-to-end: unit, integration, functional and architecture on the back end, Aspire with Playwright, and Vitest on the front end.",
                 },
                 {
-                    pt: "48 decisões de arquitetura registradas em ADRs.",
-                    en: "48 architecture decisions recorded as ADRs.",
+                    pt: "Mais de 40 decisões de arquitetura registradas em ADRs.",
+                    en: "More than 40 architecture decisions recorded as ADRs.",
                 },
             ],
         },
@@ -54,14 +54,25 @@ export const featuredProjects: Project[] = [
         slug: "template",
         name: { pt: "Template Full-Stack .NET + Angular", en: "Full-Stack .NET + Angular Template" },
         summary: {
-            pt: "Templates open source do GitHub para começar projetos full-stack, com documentação publicada. A versão simples traz autenticação com ASP.NET Core Identity, contas, permissões, rate limiting, cache com Redis, e-mail, testes e CI; a completa acrescenta Keycloak com backend for frontend, jobs em background, outbox transacional, auditoria e armazenamento de arquivos.",
-            en: "Open-source GitHub templates for starting full-stack projects, with published docs. The simple one has ASP.NET Core Identity sign-in, accounts, permissions, rate limiting, Redis caching, email, tests and CI; the full one adds Keycloak with a backend for frontend, background jobs, a transactional outbox, auditing and file storage.",
+            pt: "Template open source do GitHub para começar projetos full-stack com .NET 11 e Angular: login com ASP.NET Core Identity, permissões, rate limiting, cache com Redis, e-mails, interface com Spartan UI, testes até o navegador e deploy pronto com Docker Compose e gateway YARP. Uma versão completa acrescenta Keycloak com backend for frontend, jobs em background, outbox transacional, auditoria e armazenamento de arquivos.",
+            en: "An open-source GitHub template for starting full-stack projects with .NET 11 and Angular: ASP.NET Core Identity sign-in, permissions, rate limiting, Redis caching, emails, a Spartan UI interface, tests up to the browser, and a ready deployment with Docker Compose and a YARP gateway. A full version adds Keycloak with a backend for frontend, background jobs, a transactional outbox, auditing and file storage.",
         },
-        stack: [".NET", "Angular", "PostgreSQL", "Redis", ".NET Aspire", "GitHub Actions"],
+        stack: [
+            ".NET",
+            "Angular",
+            "Tailwind CSS",
+            "PostgreSQL",
+            "Redis",
+            ".NET Aspire",
+            "YARP",
+            "Docker",
+            "GitHub Actions",
+        ],
         links: [
             { kind: "repo", href: gh("dotnet-angular-aspire-template-simple") },
             { kind: "docs", href: "https://andregabrielmelo.github.io/dotnet-angular-aspire-template-simple/" },
-            { kind: "full", href: gh("dotnet-angular-aspire-template") },
+            // Its features are on develop; main still has only the skeleton.
+            { kind: "full", href: `${gh("dotnet-angular-aspire-template")}/tree/develop` },
         ],
         details: {
             problem: {
@@ -76,6 +87,10 @@ export const featuredProjects: Project[] = [
                 {
                     pt: "Os tipos base de domínio saíram do template e viraram pacotes no NuGet (abaixo), reutilizados pelo Cartly.",
                     en: "The domain base types moved out of the template into NuGet packages (below), which Cartly reuses.",
+                },
+                {
+                    pt: "Deploy de produção publicado pelo próprio AppHost do Aspire, com as migrações num bundle do EF Core que a API espera terminar.",
+                    en: "A production deployment published by the Aspire AppHost itself, with migrations in an EF Core bundle the API waits for.",
                 },
                 {
                     pt: "CI com workflows reutilizáveis do GitHub Actions, compartilhados por todos os repositórios.",

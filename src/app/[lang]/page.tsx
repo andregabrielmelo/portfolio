@@ -12,8 +12,8 @@ import { htmlLang, isLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getNuGetDownloads } from "@/lib/nuget";
 
-// Re-render once a day, for the NuGet download counts.
-export const revalidate = 86400;
+// Re-render every hour, for the NuGet download counts.
+export const revalidate = 3600;
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
     const { lang } = await params;

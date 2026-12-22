@@ -15,10 +15,6 @@ export const experience: Experience[] = [
                         en: "Cut the response time of critical APIs by up to 10× by tuning Yii2 queries and models: indexes, no more N+1 queries, loading only the relations needed, and caching.",
                     },
                     {
-                        pt: "Implementei testes de integração e E2E para os endpoints da API, reduzindo regressões em produção.",
-                        en: "Added integration and end-to-end tests for the API endpoints, reducing regressions in production.",
-                    },
-                    {
                         pt: "Desenvolvi funcionalidades e corrigi bugs no back-end (PHP) e no front-end (Angular) dos módulos Comercial, Financeiro e Comércio Exterior de um ERP.",
                         en: "Built features and fixed bugs in the PHP back end and the Angular front end of an ERP's Sales, Finance and Foreign Trade modules.",
                     },
