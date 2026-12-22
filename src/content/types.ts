@@ -65,12 +65,12 @@ export type Skill = {
     darkInvert?: boolean;
 };
 
-export type HobbyCategory = "game" | "book" | "novel" | "manga" | "manhwa";
+export type HobbyCategory = "game" | "anime" | "manga" | "book" | "novel" | "music";
 
 export type Hobby = {
     category: HobbyCategory;
-    /** The original title; not translated. */
-    title: string;
+    /** The same in both languages, or one for each when the work is known by a translated title. */
+    title: string | Localized;
     note?: Localized;
     /** Path under public/, e.g. "/hobbies/factorio.jpg". */
     cover?: string;

@@ -86,15 +86,14 @@ export const pt = {
     },
     hobbies: {
         title: "Hobbies",
-        intro: "Quando não estou programando, provavelmente estou jogando algo de estratégia ou lendo.",
-        // Shown while no book, novel, manga or manhwa is listed in src/content/hobbies.ts.
-        reading: "Também leio bastante: livros, novels, mangás e manhwas.",
+        intro: "Quando não estou programando, provavelmente estou jogando, vendo anime, lendo ou ouvindo rock.",
         categories: {
             game: "Jogos",
+            anime: "Animes",
+            manga: "Mangás e manhwas",
             book: "Livros",
             novel: "Novels",
-            manga: "Mangás",
-            manhwa: "Manhwas",
+            music: "Música",
         },
         status: {
             current: "agora",
