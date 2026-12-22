@@ -48,8 +48,6 @@ export type Project = {
     links: ProjectLink[];
     /** Screenshots, the main one first. */
     images?: ProjectImage[];
-    /** A short code example, for projects without a screen to show. */
-    code?: string;
     /** The "how it's built" panel of a featured project. */
     details?: {
         problem: Localized;

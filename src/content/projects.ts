@@ -162,8 +162,6 @@ export const featuredProjects: Project[] = [
         },
         stack: ["C#", ".NET", "EF Core", "xUnit"],
         links: [{ kind: "package", href: "https://www.nuget.org/profiles/redakas" }],
-        code: `Money.Rounded(10.00m, Currency.BRL).Allocate(1, 1, 1);
-// BRL 3.34, BRL 3.33, BRL 3.33`,
         packages: [
             {
                 id: "Redakas.SharedKernel",

@@ -86,12 +86,6 @@ function ProjectCard({
                 <ProjectImages images={project.images} locale={locale} labels={dict.projects.images} />
             )}
 
-            {project.code && (
-                <pre className="mt-5 overflow-x-auto rounded-lg border bg-secondary/50 p-4 text-sm leading-relaxed">
-                    <code>{project.code}</code>
-                </pre>
-            )}
-
             {project.packages && (
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                     {project.packages.map((pkg) => (
