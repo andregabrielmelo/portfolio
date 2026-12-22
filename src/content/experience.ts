@@ -11,32 +11,20 @@ export const experience: Experience[] = [
                 stack: ["Angular", "TypeScript", "PHP", "Yii2", "MariaDB"],
                 highlights: [
                     {
-                        pt: "Reduzi em até 10× o tempo de resposta de APIs, medido com Grafana, com alguns endpoints passando de segundos para milissegundos. Usei índices, fim do N+1, carregamento seletivo e cache de models e queries.",
-                        en: "Cut API response times by up to 10×, measured with Grafana, with some endpoints going from seconds to milliseconds. Used indexes, N+1 removal, selective loading, and model and query caching.",
-                    },
-                    {
-                        pt: "Otimizei endpoints de pedidos, faturas, processos, pessoas e NCMs, em um sistema no qual algumas telas levavam de 30 a 60 segundos para carregar.",
-                        en: "Optimized endpoints for orders, invoices, processes, people and NCM codes, in a system where some screens took 30–60 seconds to load.",
+                        pt: "Reduzi em até 10× o tempo de resposta de endpoints lentos do ERP, alguns de 30 a 60 segundos, em pessoas, processos, pedidos, faturas e NCMs: índices, fim do N+1, carregamento seletivo e cache.",
+                        en: "Cut the response time of slow ERP endpoints by up to 10×, some of which took 30 to 60 seconds, across people, processes, orders, invoices and NCM tariff codes: indexes, no more N+1 queries, selective loading and caching.",
                     },
                     {
                         pt: "Implementei o webhook da integração de boletos, que atualiza automaticamente os boletos de todos os clientes.",
-                        en: "Built a webhook for the bank slip (boleto) integration that updates all clients' slips automatically.",
+                        en: "Built the webhook for the bank slip (boleto) integration, which updates every customer's slips automatically.",
                     },
                     {
-                        pt: "Propus padrões adotados pelo time: exceções para erros da API, Active Record conforme as recomendações do framework e seleção de campos e relações por query parameters.",
-                        en: "Proposed standards the team adopted: exceptions for API errors, framework-recommended Active Record usage, and query parameters to select fields and relations.",
+                        pt: "Propus padrões que a equipe adotou no back-end: erros por exceções, Active Record conforme as recomendações do Yii2 e seleção de campos e relações por parâmetros da URL; também incentivei o uso de debugger e profiling.",
+                        en: "Proposed back-end standards the team adopted: errors as exceptions, Active Record used as Yii2 recommends, and fields and relations selected through query parameters; also encouraged debuggers and profiling.",
                     },
                     {
-                        pt: "Simplifiquei fluxos existentes, melhorei a arquitetura do projeto e orientei o time em problemas recorrentes, como falta de memória em relatórios e queries lentas.",
-                        en: "Simplified existing flows, improved the project's architecture, and advised the team on recurring problems such as out-of-memory errors in reports and slow queries.",
-                    },
-                    {
-                        pt: "Incentivei o uso de debuggers e profiling e recomendei melhorias, como enviar mais dados do usuário ao Zendesk.",
-                        en: "Encouraged the use of debuggers and profiling, and recommended product improvements such as sending richer user data to Zendesk.",
-                    },
-                    {
-                        pt: "Corrigi bugs e entreguei melhorias em PHP e Angular nos módulos Comercial, Financeiro e Comex de um ERP usado por cerca de 120 empresas e 300 usuários.",
-                        en: "Fixed bugs and delivered improvements in PHP and Angular across the Sales, Finance and Foreign Trade modules of an ERP used by about 120 companies and 300 users.",
+                        pt: "Corrijo bugs e faço melhorias em PHP e Angular nos módulos Comercial, Financeiro e Comércio Exterior, incluindo diagnóstico de falta de memória em relatórios.",
+                        en: "Fix bugs and make improvements in PHP and Angular across the Sales, Finance and Foreign Trade modules, including diagnosing out-of-memory failures in reports.",
                     },
                 ],
             },
@@ -53,20 +41,16 @@ export const experience: Experience[] = [
                 stack: ["C#", ".NET", "SQL Server", "MailKit", "OpenAI API"],
                 highlights: [
                     {
-                        pt: "Criei um workflow com GPT-4o-mini, lançado em produção, que lê pedidos de cotação nas caixas de e-mail escolhidas pelos usuários e gera cotações em cerca de 1 minuto, contra 10 a 30 minutos à mão (estimativa).",
-                        en: "Built a GPT-4o-mini workflow, released to production, that reads emailed quote requests from inboxes chosen by users and creates quotations in about 1 minute, versus an estimated 10–30 minutes by hand.",
+                        pt: "Criei um workflow em produção que lê pedidos de cotação por e-mail, extrai os dados com GPT-4o-mini e os valida com o cadastro do sistema (NCMs, contêineres, serviços, endereços): abrir uma cotação passou de 10 a 30 minutos à mão para cerca de 1 minuto.",
+                        en: "Built a workflow, live in production, that reads quotation requests from email, extracts the data with GPT-4o-mini and checks it against the system's records (NCM codes, containers, services, addresses): opening a quotation went from 10 to 30 minutes by hand to about 1 minute.",
                     },
                     {
-                        pt: "Validei o JSON retornado pelo modelo com os dados do sistema, como NCMs, containers, serviços, pessoas, origens, destinos e endereços, com processamento paralelo de clientes.",
-                        en: "Validated the model's JSON output against system data, including NCM codes, containers, services, contacts, origins, destinations and addresses, and processed clients in parallel.",
+                        pt: "Desenvolvi relatórios e termos em modelos compartilhados entre os clientes, e agendas personalizadas para cada um, numa base de mais de 150 clientes.",
+                        en: "Built reports and terms as templates shared across customers, and schedules tailored to each one, for a base of more than 150 customers.",
                     },
                     {
-                        pt: "Acelerei o portal web de clientes com multithreading em C#, código otimizado e ajuste de queries no SQL Server.",
-                        en: "Sped up the client web portal with C# multithreading, code optimizations and SQL Server query tuning.",
-                    },
-                    {
-                        pt: "Desenvolvi relatórios e termos compartilhados e agendas por cliente em um sistema com mais de 150 clientes.",
-                        en: "Built shared report and contract templates and client-specific schedules for a system with 150+ clients.",
+                        pt: "Otimizei queries no SQL Server e trechos em C# do portal web de clientes.",
+                        en: "Optimized SQL Server queries and C# code in the customer web portal.",
                     },
                 ],
             },
@@ -77,12 +61,12 @@ export const experience: Experience[] = [
                 stack: [],
                 highlights: [
                     {
-                        pt: "Resolvi cerca de 10 a 20 chamados e respondi de 40 a 60 por dia, de dúvidas rápidas a análises detalhadas de cotações, processos, faturas e financeiro.",
-                        en: "Resolved about 10–20 tickets a day and replied to 40–60, from quick questions to in-depth analysis of quotations, processes, invoices and financials.",
+                        pt: "Resolvi cerca de 10 a 20 chamados por dia, de dúvidas a erros em cotações, processos e faturas, por ticket, chat, telefone, reunião e visitas a clientes.",
+                        en: "Solved about 10 to 20 tickets a day, from quick questions to errors in quotations, processes and invoices, by ticket, chat, phone, meetings and customer visits.",
                     },
                     {
-                        pt: "Atendi clientes por chat, telefone, reuniões e visitas presenciais, reportei bugs ao time de desenvolvimento e documentei funcionalidades usadas no onboarding.",
-                        en: "Supported clients by chat, phone, meetings and on-site visits, reported bugs to developers, and documented features later used to onboard new hires.",
+                        pt: "Documentei funcionalidades e ferramentas internas, usadas no onboarding de novos colaboradores.",
+                        en: "Documented features and internal tools, used to onboard new colleagues.",
                     },
                 ],
             },
