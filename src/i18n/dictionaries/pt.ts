@@ -48,6 +48,7 @@ export const pt = {
         title: "Projetos",
         other: "Outros projetos",
         details: "Como foi feito",
+        images: { enlarge: "Ampliar", close: "Fechar" },
         problem: "O problema",
         architecture: "Arquitetura",
         decisions: "Decisões",
