@@ -29,12 +29,27 @@ export type Package = {
     repo: string;
 };
 
+/** A screenshot in public/projects/, shown in the project's card and whole when it's opened. */
+export type ProjectImage = {
+    /** Path under public/. */
+    src: string;
+    /** The same screen in the dark theme, with the same size. */
+    srcDark?: string;
+    alt: Localized;
+    width: number;
+    height: number;
+};
+
 export type Project = {
     slug: string;
     name: Localized;
     summary: Localized;
     stack: string[];
     links: ProjectLink[];
+    /** Screenshots, the main one first. */
+    images?: ProjectImage[];
+    /** A short code example, for projects without a screen to show. */
+    code?: string;
     /** The "how it's built" panel of a featured project. */
     details?: {
         problem: Localized;
