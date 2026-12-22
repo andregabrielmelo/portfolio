@@ -11,6 +11,11 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 type Downloads = Record<string, number> | null;
 
+const registryUrls: Record<NonNullable<Package["registry"]>, string> = {
+    nuget: "https://www.nuget.org/packages/",
+    npm: "https://www.npmjs.com/package/",
+};
+
 export default function ProjectsSection({
     locale,
     dict,
@@ -159,7 +164,7 @@ function PackageItem({
         <li className="rounded-lg bg-secondary/50 p-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <a
-                    href={`https://www.nuget.org/packages/${pkg.id}`}
+                    href={`${registryUrls[pkg.registry ?? "nuget"]}${pkg.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-sm font-medium underline-offset-4 hover:underline"

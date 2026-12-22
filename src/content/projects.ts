@@ -225,14 +225,39 @@ export const featuredProjects: Project[] = [
         slug: "tooling",
         name: { pt: "Configurações de TypeScript no npm", en: "TypeScript configs on npm" },
         summary: {
-            pt: "@redakas/eslint-config, @redakas/tsconfig e @redakas/prettier-config: ESLint estrito com checagem de tipos, TypeScript estrito e Prettier para projetos TypeScript e Angular. Junto, workflows reutilizáveis do GitHub Actions para todos os meus repositórios.",
-            en: "@redakas/eslint-config, @redakas/tsconfig and @redakas/prettier-config: strict type-aware ESLint, strict TypeScript and Prettier for TypeScript and Angular projects. Alongside them, reusable GitHub Actions workflows for all my repositories.",
+            pt: "As configurações que uso em projetos TypeScript e Angular, cada uma em seu próprio pacote e repositório. À parte, workflows reutilizáveis do GitHub Actions para todos os meus repositórios.",
+            en: "The configs I use in TypeScript and Angular projects, each in its own package and repository. Separately, reusable GitHub Actions workflows for all my repositories.",
         },
         stack: ["TypeScript", "ESLint", "Angular", "GitHub Actions"],
-        links: [
-            { kind: "package", href: "https://www.npmjs.com/package/@redakas/eslint-config" },
-            { kind: "repo", href: gh("redakas-eslint-config") },
-            { kind: "repo", href: gh("workflows"), label: "workflows" },
+        links: [{ kind: "repo", href: gh("workflows"), label: "GitHub Actions workflows" }],
+        packages: [
+            {
+                id: "@redakas/eslint-config",
+                registry: "npm",
+                description: {
+                    pt: "ESLint estrito com checagem de tipos, para TypeScript, Angular e testes.",
+                    en: "Strict, type-aware ESLint for TypeScript, Angular and tests.",
+                },
+                repo: gh("redakas-eslint-config"),
+            },
+            {
+                id: "@redakas/tsconfig",
+                registry: "npm",
+                description: {
+                    pt: "TypeScript estrito: uma configuração base e outra para Angular.",
+                    en: "Strict TypeScript: a base configuration and one for Angular.",
+                },
+                repo: gh("redakas-tsconfig"),
+            },
+            {
+                id: "@redakas/prettier-config",
+                registry: "npm",
+                description: {
+                    pt: "Opções do Prettier, com o parser do Angular para HTML.",
+                    en: "Prettier options, with Angular's parser for HTML.",
+                },
+                repo: gh("redakas-prettier-config"),
+            },
         ],
     },
 ];
