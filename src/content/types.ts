@@ -22,9 +22,11 @@ export type ProjectLinkKind = "live" | "repo" | "docs" | "api" | "adrs" | "packa
 /** `label` replaces the kind's label, e.g. to tell two repositories apart. */
 export type ProjectLink = { kind: ProjectLinkKind; href: string; label?: string };
 
-/** A NuGet package shown inside a project, with its download count fetched from NuGet. */
+/** A package shown inside a project. NuGet ones also show their download count, fetched from NuGet. */
 export type Package = {
     id: string;
+    /** Where it's published; NuGet when left out. */
+    registry?: "nuget" | "npm";
     description: Localized;
     repo: string;
 };
