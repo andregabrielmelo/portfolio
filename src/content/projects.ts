@@ -17,6 +17,34 @@ export const featuredProjects: Project[] = [
             { kind: "repo", href: gh("cartly") },
             { kind: "adrs", href: `${gh("cartly")}/tree/main/docs/content/architecture-decisions` },
         ],
+        images: [
+            {
+                src: "/projects/cartly-list-light.webp",
+                srcDark: "/projects/cartly-list-dark.webp",
+                alt: {
+                    pt: "Uma lista de compras no Cartly: o total da lista e do carrinho, os itens a comprar com quantidade e preço, e os que já estão no carrinho",
+                    en: "A shopping list in Cartly: the list's and the cart's totals, the items to buy with their quantity and price, and those already in the cart",
+                },
+                width: 1600,
+                height: 1353,
+            },
+            {
+                src: "/projects/cartly-share.webp",
+                alt: {
+                    pt: "Compartilhar uma lista no Cartly: convite por e-mail, pessoas com acesso e link de convite",
+                    en: "Sharing a list in Cartly: invitation by email, the people with access and an invite link",
+                },
+                width: 1600,
+                height: 1000,
+            },
+            {
+                src: "/projects/cartly-phone-light.webp",
+                srcDark: "/projects/cartly-phone-dark.webp",
+                alt: { pt: "Uma lista de compras do Cartly no celular", en: "A Cartly shopping list on a phone" },
+                width: 780,
+                height: 1688,
+            },
+        ],
         details: {
             problem: {
                 pt: "Fazer as compras da casa a partir de uma lista só, que todos editam, sabendo quanto vai custar antes de chegar ao caixa.",
@@ -74,6 +102,28 @@ export const featuredProjects: Project[] = [
             // Its features are on develop; main still has only the skeleton.
             { kind: "full", href: `${gh("dotnet-angular-aspire-template")}/tree/develop` },
         ],
+        images: [
+            {
+                src: "/projects/template-users-light.webp",
+                srcDark: "/projects/template-users-dark.webp",
+                alt: {
+                    pt: "A tabela de usuários do template, com ordenação e paginação",
+                    en: "The template's users table, with sorting and paging",
+                },
+                width: 1600,
+                height: 1000,
+            },
+            {
+                src: "/projects/template-aspire-light.webp",
+                srcDark: "/projects/template-aspire-dark.webp",
+                alt: {
+                    pt: "O painel do .NET Aspire com os serviços do template rodando: PostgreSQL, Redis, Mailpit, API e Angular",
+                    en: "The .NET Aspire dashboard with the template's services running: PostgreSQL, Redis, Mailpit, the API and Angular",
+                },
+                width: 1600,
+                height: 1000,
+            },
+        ],
         details: {
             problem: {
                 pt: "Começar cada projeto novo já com a base que quase todo sistema precisa (autenticação, permissões, cache, e-mail, testes, CI), em vez de refazê-la.",
@@ -112,6 +162,8 @@ export const featuredProjects: Project[] = [
         },
         stack: ["C#", ".NET", "EF Core", "xUnit"],
         links: [{ kind: "package", href: "https://www.nuget.org/profiles/redakas" }],
+        code: `Money.Rounded(10.00m, Currency.BRL).Allocate(1, 1, 1);
+// BRL 3.34, BRL 3.33, BRL 3.33`,
         packages: [
             {
                 id: "Redakas.SharedKernel",
