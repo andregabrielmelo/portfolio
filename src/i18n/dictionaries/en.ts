@@ -47,6 +47,7 @@ export const en: Dictionary = {
         title: "Projects",
         other: "Other projects",
         details: "How it's built",
+        images: { enlarge: "Enlarge", close: "Close" },
         problem: "The problem",
         architecture: "Architecture",
         decisions: "Decisions",

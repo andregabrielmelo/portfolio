@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronRight, Download } from "lucide-react";
 
 import { Github } from "@/app/components/logos/Github";
+import ProjectImages from "@/app/components/ProjectImages";
 import Section, { TagList } from "@/app/components/Section";
 import { featuredProjects, otherProjects } from "@/content/projects";
 import type { Package, Project } from "@/content/types";
@@ -23,7 +24,7 @@ export default function ProjectsSection({
         <Section id="projects" title={dict.projects.title}>
             <ul className="grid gap-6">
                 {featuredProjects.map((project) => (
-                    <li key={project.slug}>
+                    <li key={project.slug} className="min-w-0">
                         <ProjectCard project={project} locale={locale} dict={dict} downloads={downloads} />
                     </li>
                 ))}
@@ -80,6 +81,16 @@ function ProjectCard({
             </div>
             <p className="mt-2 leading-relaxed">{project.summary[locale]}</p>
             <TagList items={project.stack} className="mt-4" />
+
+            {project.images && (
+                <ProjectImages images={project.images} locale={locale} labels={dict.projects.images} />
+            )}
+
+            {project.code && (
+                <pre className="mt-5 overflow-x-auto rounded-lg border bg-secondary/50 p-4 text-sm leading-relaxed">
+                    <code>{project.code}</code>
+                </pre>
+            )}
 
             {project.packages && (
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
