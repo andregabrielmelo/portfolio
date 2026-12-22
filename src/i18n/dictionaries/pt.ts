@@ -100,6 +100,8 @@ export const pt = {
             current: "agora",
             favorite: "favorito",
         },
+        showMore: "Mostrar mais {count}",
+        showLess: "Mostrar menos",
     },
     contact: {
         title: "Contato",
