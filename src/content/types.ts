@@ -17,7 +17,8 @@ export type Experience = {
     roles: Role[];
 };
 
-export type ProjectLinkKind = "live" | "repo" | "docs" | "api" | "adrs" | "package" | "full";
+/** `guest` is a live site that opens without an account, shown as a button above the other links. */
+export type ProjectLinkKind = "live" | "guest" | "repo" | "docs" | "api" | "adrs" | "package" | "full";
 
 /** `label` replaces the kind's label, e.g. to tell two repositories apart. */
 export type ProjectLink = { kind: ProjectLinkKind; href: string; label?: string };

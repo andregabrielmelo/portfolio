@@ -16,9 +16,6 @@ const categoryIcon: Record<HobbyCategory, LucideIcon> = {
     music: Music,
 };
 
-/** How many of a category show, cards included, before it is expanded. */
-const maxVisible = 10;
-
 export default function HobbiesSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     const categories = hobbyCategories
         .map((category) => ({ category, items: hobbies.filter((hobby) => hobby.category === category) }))
@@ -28,58 +25,45 @@ export default function HobbiesSection({ locale, dict }: { locale: Locale; dict:
         <Section id="hobbies" title={dict.hobbies.title}>
             <p className="max-w-2xl leading-relaxed">{dict.hobbies.intro}</p>
 
-            <div className="mt-8 flex flex-col gap-8">
-                {categories.map(({ category, items }) => {
-                    const Icon = categoryIcon[category];
-                    const cards = items.filter((hobby) => hobby.note);
-                    const tags = items.filter((hobby) => !hobby.note);
-                    const sortedTags = [
-                        ...tags.filter((hobby) => hobby.status === "favorite"),
-                        ...tags.filter((hobby) => hobby.status !== "favorite"),
-                    ];
-                    const visibleCount = Math.max(maxVisible - cards.length, 0);
-                    const visibleTags = sortedTags.slice(0, visibleCount);
-                    const hiddenTags = sortedTags.slice(visibleCount);
-                    return (
-                        <div key={category}>
-                            <h3 className="mb-3 flex items-center gap-2 font-semibold">
-                                <Icon className="size-4 text-muted-foreground" aria-hidden />
-                                {dict.hobbies.categories[category]}
-                            </h3>
-                            {cards.length > 0 && (
-                                <ul className="mb-3 grid gap-3 sm:grid-cols-2">
-                                    {cards.map((hobby) => (
-                                        <HobbyItem
-                                            key={hobbyTitle(hobby, locale)}
-                                            hobby={hobby}
-                                            locale={locale}
-                                            dict={dict}
-                                        />
-                                    ))}
-                                </ul>
-                            )}
-                            <HobbyTags hobbies={visibleTags} locale={locale} dict={dict} />
-                            {hiddenTags.length > 0 && (
-                                <details className="group mt-3">
-                                    <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm font-medium transition-colors hover:bg-secondary [&::-webkit-details-marker]:hidden">
-                                        <span className="group-open:hidden">
-                                            {dict.hobbies.showMore.replace("{count}", String(hiddenTags.length))}
-                                        </span>
-                                        <span className="hidden group-open:inline">{dict.hobbies.showLess}</span>
-                                        <ChevronDown
-                                            className="size-4 transition-transform group-open:rotate-180"
-                                            aria-hidden
-                                        />
-                                    </summary>
-                                    <div className="mt-3">
-                                        <HobbyTags hobbies={hiddenTags} locale={locale} dict={dict} />
-                                    </div>
-                                </details>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
+            <details className="group mt-4">
+                <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm font-medium transition-colors hover:bg-secondary [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">{dict.hobbies.showAll}</span>
+                    <span className="hidden group-open:inline">{dict.hobbies.showLess}</span>
+                    <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <div className="mt-8 flex flex-col gap-8">
+                    {categories.map(({ category, items }) => {
+                        const Icon = categoryIcon[category];
+                        const cards = items.filter((hobby) => hobby.note);
+                        const tags = items.filter((hobby) => !hobby.note);
+                        const sortedTags = [
+                            ...tags.filter((hobby) => hobby.status === "favorite"),
+                            ...tags.filter((hobby) => hobby.status !== "favorite"),
+                        ];
+                        return (
+                            <div key={category}>
+                                <h3 className="mb-3 flex items-center gap-2 font-semibold">
+                                    <Icon className="size-4 text-muted-foreground" aria-hidden />
+                                    {dict.hobbies.categories[category]}
+                                </h3>
+                                {cards.length > 0 && (
+                                    <ul className="mb-3 grid gap-3 sm:grid-cols-2">
+                                        {cards.map((hobby) => (
+                                            <HobbyItem
+                                                key={hobbyTitle(hobby, locale)}
+                                                hobby={hobby}
+                                                locale={locale}
+                                                dict={dict}
+                                            />
+                                        ))}
+                                    </ul>
+                                )}
+                                <HobbyTags hobbies={sortedTags} locale={locale} dict={dict} />
+                            </div>
+                        );
+                    })}
+                </div>
+            </details>
         </Section>
     );
 }

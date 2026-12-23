@@ -7,12 +7,12 @@ export const featuredProjects: Project[] = [
         slug: "cartly",
         name: { pt: "Cartly", en: "Cartly" },
         summary: {
-            pt: "Listas de compras para o supermercado: itens com quantidade, unidade e preço, o total da lista e do que já está no carrinho, e convites por e-mail ou link para editar a mesma lista em conjunto. No ar: teste como convidado, sem cadastro.",
-            en: "Shopping lists for the supermarket: items with a quantity, unit and price, the list's total and what's already in the cart, and invitations by email or link to edit the same list together. Live: try it as a guest, no sign-up.",
+            pt: "Listas de compras para o supermercado: itens com quantidade, unidade e preço, o total da lista e do que já está no carrinho, e convites por e-mail ou link para editar a mesma lista em conjunto.",
+            en: "Shopping lists for the supermarket: items with a quantity, unit and price, the list's total and what's already in the cart, and invitations by email or link to edit the same list together.",
         },
         stack: [".NET", "FastEndpoints", "EF Core", "PostgreSQL", "Redis", "Angular", "Tailwind CSS", ".NET Aspire", "Docker"],
         links: [
-            { kind: "live", href: "https://cartly.andremelo.me" },
+            { kind: "guest", href: "https://cartly.andremelo.me" },
             { kind: "api", href: "https://cartly.andremelo.me/api/scalar/v1" },
             { kind: "repo", href: gh("cartly") },
             { kind: "adrs", href: `${gh("cartly")}/tree/main/docs/content/architecture-decisions` },

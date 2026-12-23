@@ -3,7 +3,7 @@ export const pt = {
     meta: {
         title: "André Melo — Desenvolvedor Full-Stack",
         description:
-            "Desenvolvedor Full-Stack em Itajaí, SC: PHP, TypeScript, Angular e .NET. Experiência, projetos e bibliotecas open source.",
+            "Desenvolvedor Full-Stack em Itajaí, SC: .NET, Angular, TypeScript e PHP. Experiência, projetos e bibliotecas open source.",
     },
     skipToContent: "Pular para o conteúdo",
     nav: {
@@ -33,8 +33,9 @@ export const pt = {
     hero: {
         role: "Desenvolvedor Full-Stack",
         location: "Itajaí, SC — Brasil",
+        openTo: "Aberto a vagas de desenvolvedor full-stack ou back-end, júnior ou pleno: remotas ou na região de Itajaí.",
         summary:
-            "Desenvolvo sistemas web de ponta a ponta com PHP, TypeScript, Angular e .NET. Gosto de deixar APIs rápidas, cobrir o que importa com testes e transformar o que se repete em bibliotecas reutilizáveis.",
+            "Desenvolvo sistemas web de ponta a ponta com .NET, Angular, TypeScript e PHP. Gosto de deixar APIs rápidas, cobrir o que importa com testes e transformar o que se repete em bibliotecas reutilizáveis.",
         journey:
             "Comecei em olimpíadas de matemática e informática, passei pelos cursos CS50 de Harvard e entrei na área pelo suporte, antes de chegar ao desenvolvimento.",
         resume: "Currículo",
@@ -54,6 +55,7 @@ export const pt = {
         decisions: "Decisões",
         links: {
             live: "Ver no ar",
+            guest: "Testar como convidado",
             repo: "Código",
             docs: "Documentação",
             api: "Referência da API",
@@ -100,8 +102,8 @@ export const pt = {
             current: "agora",
             favorite: "favorito",
         },
-        showMore: "Mostrar mais {count}",
-        showLess: "Mostrar menos",
+        showAll: "Ver as listas de jogos, animes, livros e música",
+        showLess: "Ocultar as listas",
     },
     contact: {
         title: "Contato",

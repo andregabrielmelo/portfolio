@@ -1,4 +1,4 @@
-import { FileText, MapPin } from "lucide-react";
+import { BriefcaseBusiness, FileText, MapPin } from "lucide-react";
 
 import { ContactButtons } from "@/app/components/ContactLinks";
 import { Github } from "@/app/components/logos/Github";
@@ -20,6 +20,10 @@ export default function Hero({ locale, dict }: { locale: Locale; dict: Dictionar
             <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
                 <MapPin className="size-4" aria-hidden />
                 {dict.hero.location}
+            </p>
+            <p className="mt-4 flex w-fit items-start gap-2 rounded-md bg-secondary px-3 py-2 text-sm font-medium text-secondary-foreground">
+                <BriefcaseBusiness className="mt-0.5 size-4 shrink-0" aria-hidden />
+                {dict.hero.openTo}
             </p>
 
             <div className="mt-8 flex max-w-2xl flex-col gap-4 leading-relaxed">

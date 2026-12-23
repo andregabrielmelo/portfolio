@@ -4,7 +4,7 @@ export const en: Dictionary = {
     meta: {
         title: "André Melo — Full-Stack Developer",
         description:
-            "Full-stack developer in Itajaí, Brazil: PHP, TypeScript, Angular and .NET. Experience, projects and open-source libraries.",
+            "Full-stack developer in Itajaí, Brazil: .NET, Angular, TypeScript and PHP. Experience, projects and open-source libraries.",
     },
     skipToContent: "Skip to content",
     nav: {
@@ -32,8 +32,9 @@ export const en: Dictionary = {
     hero: {
         role: "Full-Stack Developer",
         location: "Itajaí, SC — Brazil",
+        openTo: "Open to junior and mid-level full-stack or back-end developer roles, remote or near Itajaí.",
         summary:
-            "I build web systems end to end with PHP, TypeScript, Angular and .NET. I like making APIs fast, covering what matters with tests, and turning what repeats into reusable libraries.",
+            "I build web systems end to end with .NET, Angular, TypeScript and PHP. I like making APIs fast, covering what matters with tests, and turning what repeats into reusable libraries.",
         journey:
             "I started out in math and informatics olympiads, went through Harvard's CS50 courses, and joined the industry in customer support before moving into development.",
         resume: "Resume",
@@ -53,6 +54,7 @@ export const en: Dictionary = {
         decisions: "Decisions",
         links: {
             live: "Live site",
+            guest: "Try it as a guest",
             repo: "Code",
             docs: "Docs",
             api: "API reference",
@@ -99,8 +101,8 @@ export const en: Dictionary = {
             current: "now",
             favorite: "favorite",
         },
-        showMore: "Show {count} more",
-        showLess: "Show less",
+        showAll: "See the lists of games, anime, books and music",
+        showLess: "Hide the lists",
     },
     contact: {
         title: "Contact",
