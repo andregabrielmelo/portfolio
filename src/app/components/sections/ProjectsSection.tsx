@@ -1,8 +1,9 @@
-import { ArrowUpRight, ChevronRight, Download } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Download, Play } from "lucide-react";
 
 import { Github } from "@/app/components/logos/Github";
 import ProjectImages from "@/app/components/ProjectImages";
 import Section, { TagList } from "@/app/components/Section";
+import { buttonVariants } from "@/app/components/ui/button";
 import { featuredProjects, otherProjects } from "@/content/projects";
 import type { Package, Project } from "@/content/types";
 import type { Locale } from "@/i18n/config";
@@ -72,6 +73,8 @@ function ProjectCard({
         downloads && project.packages
             ? project.packages.reduce((sum, pkg) => sum + (downloads[pkg.id] ?? 0), 0)
             : null;
+    const guestLink = project.links.find((link) => link.kind === "guest");
+    const links = project.links.filter((link) => link !== guestLink);
 
     return (
         <article className="rounded-xl border bg-card p-6 text-card-foreground">
@@ -85,6 +88,17 @@ function ProjectCard({
                 ) : null}
             </div>
             <p className="mt-2 leading-relaxed">{project.summary[locale]}</p>
+            {guestLink && (
+                <a
+                    href={guestLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonVariants({ className: "mt-4 font-semibold" })}
+                >
+                    <Play aria-hidden />
+                    {guestLink.label ?? dict.projects.links.guest}
+                </a>
+            )}
             <TagList items={project.stack} className="mt-4" />
 
             {project.images && (
@@ -100,7 +114,7 @@ function ProjectCard({
             )}
 
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {project.links.map((link) => (
+                {links.map((link) => (
                     <li key={link.href}>
                         <a
                             href={link.href}

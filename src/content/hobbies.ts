@@ -5,7 +5,7 @@ export const hobbyCategories: HobbyCategory[] = ["game", "anime", "manga", "book
 
 // Each needs a category and a title. One with a note in both languages gets a card, where a cover (in
 // public/hobbies/), a link and a status are optional; the rest are a row of tags. Cards come first,
-// then favorites, then the order here. Only the first ten of a category show until it is expanded.
+// then favorites, then the order here. The lists stay closed until a visitor opens them.
 // For example:
 //
 // {
