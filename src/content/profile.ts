@@ -7,7 +7,10 @@ export const profile = {
     github: "https://github.com/andregabrielmelo",
     linkedin: "https://www.linkedin.com/in/andre-de-melo/",
     source: "https://github.com/andregabrielmelo/portfolio",
-    /** The resume in each locale, from github.com/andregabrielmelo/resume (resume-pt.pdf and resume-en.pdf). */
+    /**
+     * The one-page .NET resume in each locale, copied from github.com/andregabrielmelo/resume
+     * (versions/dotnet/resume-dotnet-pt.pdf and resume-dotnet-en.pdf).
+     */
     resume: { pt: "/curriculo.pdf", en: "/resume.pdf" } satisfies Record<Locale, string>,
 };
 
