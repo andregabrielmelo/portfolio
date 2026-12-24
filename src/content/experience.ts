@@ -38,7 +38,7 @@ export const experience: Experience[] = [
                 title: { pt: "Estagiário de Desenvolvimento", en: "Developer Intern" },
                 start: "2025-01",
                 end: "2025-12",
-                stack: ["C#", ".NET", "SQL Server", "MailKit", "OpenAI API"],
+                stack: ["C#", ".NET", "Angular", "SQL Server", "MailKit", "OpenAI API"],
                 highlights: [
                     {
                         pt: "Criei um workflow em produção que lê pedidos de cotação por e-mail, extrai os dados com GPT-4o-mini e os valida com o cadastro do sistema (NCMs, contêineres, serviços, endereços): abrir uma cotação passou de 10 a 30 minutos à mão para cerca de 1 minuto.",
